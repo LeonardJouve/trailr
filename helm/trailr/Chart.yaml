@@ -1,3 +1,4 @@
 apiVersion: v2
 name: trailr
 version: 0.1.0
+appVersion: latest

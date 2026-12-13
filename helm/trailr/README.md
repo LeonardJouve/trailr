@@ -2,6 +2,18 @@
 
 Requires Helm 3, Kubernetes with Traefik, and the published Trailr images.
 
+## Published chart
+
+Each release tag `vX.Y.Z` publishes the chart as an OCI artifact at
+`oci://ghcr.io/leonardjouve/charts/trailr`, version `X.Y.Z`.
+
+```powershell
+helm install trailr -n trailr oci://ghcr.io/leonardjouve/charts/trailr --version X.Y.Z
+```
+
+A chart installed from this directory has `appVersion: latest` and runs the
+`latest` images.
+
 ## Install
 
 Create a namespace

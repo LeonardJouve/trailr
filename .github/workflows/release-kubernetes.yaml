@@ -1,0 +1,33 @@
+name: Release Kubernetes chart
+
+on:
+  workflow_run:
+    workflows: ["Release Docker images"]
+    types: [completed]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  chart:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Log in to GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: printf '%s' "$GH_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Package and push chart
+        env:
+          # The tag that triggered the Docker workflow
+          TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          helm package helm/trailr --version "${TAG#v}" --app-version "$TAG"
+          helm push "trailr-${TAG#v}.tgz" "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts"
