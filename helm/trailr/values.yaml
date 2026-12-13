@@ -8,7 +8,8 @@ storageClassName: local-path
 host: trail.jouve.ch
 
 tilesBootstrap:
-  url: https://github.com/LeonardJouve/trailr/releases/latest/download/trails-tiles.zip
+  # Defaults to trails-tiles.zip of the release matching the chart appVersion
+  url: ""
   sha256: ""
 
 contoursBootstrap:
@@ -17,6 +18,7 @@ contoursBootstrap:
 
 neo4jBootstrap:
   enabled: false
-  url: https://github.com/LeonardJouve/trailr/releases/latest/download/trails.zip
+  # Defaults to trails.zip of the release matching the chart appVersion
+  url: ""
   sha256: ""
   maxOffHeapMemory: 1G

@@ -43,7 +43,7 @@ spec:
               touch /tiles/.complete
           env:
             - name: TILES_URL
-              value: {{ .Values.tilesBootstrap.url | quote }}
+              value: {{ .Values.tilesBootstrap.url | default (printf "https://github.com/LeonardJouve/trailr/releases/download/%s/trails-tiles.zip" .Chart.AppVersion) | quote }}
             - name: TILES_SHA256
               value: {{ .Values.tilesBootstrap.sha256 | quote }}
             - name: CONTOURS_URL

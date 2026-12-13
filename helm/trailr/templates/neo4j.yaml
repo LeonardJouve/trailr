@@ -75,7 +75,7 @@ spec:
               test -s /import/output/skitouren_edges.csv
           env:
             - name: IMPORT_URL
-              value: {{ .Values.neo4jBootstrap.url | quote }}
+              value: {{ .Values.neo4jBootstrap.url | default (printf "https://github.com/LeonardJouve/trailr/releases/download/%s/trails.zip" .Chart.AppVersion) | quote }}
             - name: IMPORT_SHA256
               value: {{ .Values.neo4jBootstrap.sha256 | quote }}
           volumeMounts:
@@ -121,7 +121,7 @@ spec:
               rm -f "$in_progress"
           env:
             - name: IMPORT_URL
-              value: {{ .Values.neo4jBootstrap.url | quote }}
+              value: {{ .Values.neo4jBootstrap.url | default (printf "https://github.com/LeonardJouve/trailr/releases/download/%s/trails.zip" .Chart.AppVersion) | quote }}
           volumeMounts:
             - name: data
               mountPath: /data
